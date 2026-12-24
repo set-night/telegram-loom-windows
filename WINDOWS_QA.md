@@ -5,7 +5,8 @@ The `loom` branch tracks the public Telegram source for this Windows QA workspac
 ## Verified on Windows 11 x64
 
 - Source `b85ad93df0d24e68a12eecc7cb5eceea63a0561a` built in Release. The interactive ClientApp signed in to Telegram Test DC, opened Saved Messages and displayed sent test messages.
-- The live test build loaded its API configuration from the process environment. Staging used public Telegram-iOS `9dc6a9106a16162e6935e90f8ee39864e4bfd2b1` and a Windows compatibility edit to the loop in `TimeBasedCleanup.swift`. The host UI stayed at its source revision.
+- The public build already accepts Telegram API settings at staging time. The live test build reads `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` from its own environment at launch, so those values are not embedded in the EXE. This changes configuration only. The test DC selection, sign-in and UI use the stock code at the source revision.
+- Staging used public Telegram-iOS `9dc6a9106a16162e6935e90f8ee39864e4bfd2b1`. The earlier CI recipe rewrites an open-file diagnostic loop in `TimeBasedCleanup.swift` from `while` to `for`. At `b85ad93d` the stock staging script removes the whole diagnostic body for either loop form, so that edit does not affect the compiled Windows client.
 - The baseline shows two issues to retest on a newer Windows binary: mouse actions sometimes respond late and the first history viewport can remain blank in an archived sample chat.
 
 ## Newer Release candidate
